@@ -9,3 +9,6 @@ Upload the files to a GitHub repository and import it into Vercel as an Other/st
 
 ## Limitations
 Live API calls and browser rendering have not been tested in this environment. Open-Meteo free API is intended for non-commercial use; verify terms before production. GBIF licenses vary by record; follow source links and citation requirements. No persistent storage, login, uploads, backend, scientific predictions or continuous time slider yet. Date selection queries weather for one day and biodiversity from January 1 to that date. Search boxes near the antimeridian are clipped. Natural Earth imagery is a low-resolution basemap. Planned catalog entries are not connected. API requests may fail or be rate-limited.
+
+## v0.2
+Satellite (Esri), OSM and Natural Earth basemaps; basemap opacity; place search; optional soil, air and marine point queries. External service availability, usage terms and commercial rights require verification before production. OSM public tiles are for light interactive use only; no bulk downloading. Environmental results are point/grid-cell model values, not raster overlays. Terrain, metric scale, scientific raster legends and overlays remain planned. No API keys included. Browser integration not tested in this environment.
