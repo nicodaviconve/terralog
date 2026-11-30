@@ -12,3 +12,6 @@ Live API calls and browser rendering have not been tested in this environment. O
 
 ## v0.2
 Satellite (Esri), OSM and Natural Earth basemaps; basemap opacity; place search; optional soil, air and marine point queries. External service availability, usage terms and commercial rights require verification before production. OSM public tiles are for light interactive use only; no bulk downloading. Environmental results are point/grid-cell model values, not raster overlays. Terrain, metric scale, scientific raster legends and overlays remain planned. No API keys included. Browser integration not tested in this environment.
+
+## v0.3
+Adds manifesto.html, sources.html, experimental direct OBIS queries, configurable GBIF bounding-box radius and start date. GLEN is a reference only; no code or restricted aggregate copied. No browser/API live validation. GBIF bounding boxes are approximate and clipped at the antimeridian. Existing weather and air-quality endpoint behavior is unchanged.
