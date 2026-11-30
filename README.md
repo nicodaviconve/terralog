@@ -15,3 +15,6 @@ Satellite (Esri), OSM and Natural Earth basemaps; basemap opacity; place search;
 
 ## v0.3
 Adds manifesto.html, sources.html, experimental direct OBIS queries, configurable GBIF bounding-box radius and start date. GLEN is a reference only; no code or restricted aggregate copied. No browser/API live validation. GBIF bounding boxes are approximate and clipped at the antimeridian. Existing weather and air-quality endpoint behavior is unchanged.
+
+## v0.4 Spatial selection
+Point click, 700 ms hold/right click, Ctrl+click polygon, Enter to finish, Backspace undo, Escape clear. Toolbar supports touch. Radius mode uses center and edge (1 m–500 km), approximated with 64 vertices. Polygon export is GeoJSON. Area/perimeter are spherical estimates; crossing edges, polar and antimeridian polygons are not supported. GBIF/OBIS polygon queries return up to 100 observations per source. Area weather/raster statistics and GLEN remain unimplemented. Browser and external API acceptance testing required.
