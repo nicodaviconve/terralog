@@ -18,3 +18,6 @@ Adds manifesto.html, sources.html, experimental direct OBIS queries, configurabl
 
 ## v0.4 Spatial selection
 Point click, 700 ms hold/right click, Ctrl+click polygon, Enter to finish, Backspace undo, Escape clear. Toolbar supports touch. Radius mode uses center and edge (1 m–500 km), approximated with 64 vertices. Polygon export is GeoJSON. Area/perimeter are spherical estimates; crossing edges, polar and antimeridian polygons are not supported. GBIF/OBIS polygon queries return up to 100 observations per source. Area weather/raster statistics and GLEN remain unimplemented. Browser and external API acceptance testing required.
+
+## v0.5 experimental raster overlays
+Three candidate NASA GIBS WMS layers: MODIS land surface temperature, NDVI and sea surface temperature. Independent date, opacity and toggles. Base map switching preserves overlays. Provider legends are requested where supported; no invented color scale. Live layer identifiers, dates, CORS, legends and licensing have not been verified. No numeric area statistics are calculated from rendered imagery. GEBCO, WorldCover and CAMS raster integrations remain planned. Browser regression tests required.
