@@ -4,7 +4,7 @@ const endpoint='https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi';
 const defs=[
 ['MODIS_Terra_Land_Surface_Temp_Day','Land surface temperature · MODIS Terra','Daytime surface skin temperature, not air or subsurface soil temperature.'],
 ['MODIS_Terra_NDVI_8Day','Vegetation index · MODIS Terra','Eight-day NDVI composite; choose an available composite date.'],
-['MODIS_Aqua_Sea_Surface_Temp_Day','Sea surface temperature · MODIS Aqua','Daytime ocean surface temperature; cloud gaps are possible.']
+['MODIS_Aqua_L2_Sea_Surface_Temp_Day','Sea surface temperature · MODIS Aqua','Daytime ocean surface temperature; cloud gaps are possible.']
 ];
 const date=$('rasterdate');date.max=today;date.value=new Date(Date.now()-3*86400000).toISOString().slice(0,10);
 const states=[];
