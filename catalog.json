@@ -4,7 +4,7 @@
     "source": "Copernicus Marine",
     "status": "planned",
     "category": "oceans",
-    "metadataUrl": null,
+    "metadataUrl": "https://marine.copernicus.eu/",
     "license": null,
     "resolution": null
   },
@@ -13,7 +13,7 @@
     "source": "ESA WorldCover",
     "status": "planned",
     "category": "soil",
-    "metadataUrl": null,
+    "metadataUrl": "https://esa-worldcover.org/",
     "license": null,
     "resolution": null
   },
@@ -22,7 +22,7 @@
     "source": "EDGAR",
     "status": "planned",
     "category": "human",
-    "metadataUrl": null,
+    "metadataUrl": "https://edgar.jrc.ec.europa.eu/",
     "license": null,
     "resolution": null
   },
@@ -31,7 +31,7 @@
     "source": "WorldPop",
     "status": "planned",
     "category": "human",
-    "metadataUrl": null,
+    "metadataUrl": "https://www.worldpop.org/",
     "license": null,
     "resolution": null
   },
@@ -40,7 +40,7 @@
     "source": "SoilGrids",
     "status": "planned",
     "category": "soil",
-    "metadataUrl": null,
+    "metadataUrl": "https://soilgrids.org/",
     "license": null,
     "resolution": null
   },
@@ -111,7 +111,7 @@
     "name": "Satellite overlays",
     "source": "NASA GIBS",
     "category": "satellite",
-    "metadataUrl": "https://www.earthdata.nasa.gov/data/tools/gibs",
+    "metadataUrl": "https://gibs.earthdata.nasa.gov/",
     "status": "implemented",
     "license": null,
     "resolution": null
