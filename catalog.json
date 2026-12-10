@@ -1,1 +1,119 @@
-[{"name":"Ocean temperature","source":"Copernicus Marine","status":"planned"},{"name":"Land cover","source":"ESA WorldCover","status":"planned"},{"name":"Emissions","source":"EDGAR","status":"planned"},{"name":"Population","source":"WorldPop","status":"planned"},{"name":"Soil","source":"SoilGrids","status":"planned"},{"name":"Local surveys","source":"Research contributions","status":"planned"}]
+[
+  {
+    "name": "Ocean temperature",
+    "source": "Copernicus Marine",
+    "status": "planned",
+    "category": "oceans",
+    "metadataUrl": null,
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Land cover",
+    "source": "ESA WorldCover",
+    "status": "planned",
+    "category": "soil",
+    "metadataUrl": null,
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Emissions",
+    "source": "EDGAR",
+    "status": "planned",
+    "category": "human",
+    "metadataUrl": null,
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Population",
+    "source": "WorldPop",
+    "status": "planned",
+    "category": "human",
+    "metadataUrl": null,
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Soil",
+    "source": "SoilGrids",
+    "status": "planned",
+    "category": "soil",
+    "metadataUrl": null,
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Local surveys",
+    "source": "Research contributions",
+    "status": "planned",
+    "category": "biodiversity",
+    "metadataUrl": null,
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Weather",
+    "source": "Open-Meteo",
+    "category": "atmosphere",
+    "metadataUrl": "https://open-meteo.com/en/docs",
+    "status": "implemented",
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Air quality",
+    "source": "Open-Meteo / CAMS",
+    "category": "atmosphere",
+    "metadataUrl": "https://open-meteo.com/en/docs/air-quality-api",
+    "status": "implemented",
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Sea surface temperature",
+    "source": "Open-Meteo",
+    "category": "oceans",
+    "metadataUrl": "https://open-meteo.com/en/docs/marine-weather-api",
+    "status": "implemented",
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Species occurrences",
+    "source": "GBIF",
+    "category": "biodiversity",
+    "metadataUrl": "https://www.gbif.org/",
+    "status": "implemented",
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Marine occurrences",
+    "source": "OBIS",
+    "category": "oceans",
+    "metadataUrl": "https://obis.org/",
+    "status": "implemented",
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Soil temperature",
+    "source": "Open-Meteo",
+    "category": "soil",
+    "metadataUrl": "https://open-meteo.com/en/docs",
+    "status": "implemented",
+    "license": null,
+    "resolution": null
+  },
+  {
+    "name": "Satellite overlays",
+    "source": "NASA GIBS",
+    "category": "satellite",
+    "metadataUrl": "https://www.earthdata.nasa.gov/data/tools/gibs",
+    "status": "implemented",
+    "license": null,
+    "resolution": null
+  }
+]
