@@ -97,3 +97,29 @@ nav{align-self:center;line-height:1.6}.editorial{max-width:780px;margin:0 auto;p
 @media(min-width:1200px){.analytics-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:950px){.analytics-charts{grid-template-columns:1fr}}
 @media(max-width:720px){.analytics-layout{padding:22px 16px 40px;grid-template-columns:minmax(0,1fr);gap:20px}.analytics-kpi{padding:14px}.analytics-section{padding:15px}.analytics-downloads{width:100%}.analytics-downloads button{flex:1}.analytics-intro{align-items:start}}
+
+/* Research report — printable A4, including numeric tables and provenance. */
+@media print{
+ @page{size:A4;margin:13mm}
+ html,body.analytics-page{display:block!important;background:#fff!important;color:#111!important;height:auto!important;overflow:visible!important}
+ .analytics-page header,.analytics-page footer,.analytics-controls,.analytics-intro>a,.analytics-downloads{display:none!important}
+ .analytics-layout{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;height:auto!important}
+ .analytics-intro{display:block!important;border:0!important;padding:0 0 10px!important}
+ .analytics-intro h1{font-size:23pt!important;color:#111!important}
+ .analytics-results{display:block!important}
+ .analytics-page h2,.analytics-page h3,.analytics-page h4,.analytics-page p,.analytics-page strong,.analytics-page th,.analytics-page td,.analytics-page a{color:#111!important}
+ .analytics-section,.analytics-kpi,.analytics-warning{background:#fff!important;border:1px solid #aaa!important;box-shadow:none!important;padding:10px!important;margin-bottom:8px;overflow:visible!important}
+ .analytics-kpis{gap:7px!important;break-inside:avoid}
+ .analytics-kpi strong{font-size:17pt!important}
+ .analytics-charts{display:block!important}
+ .analytics-chart{break-inside:avoid;background:#15232c!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .analytics-chart h4,.analytics-chart p{color:#fff!important}
+ .analytics-chart canvas{max-width:100%;height:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .analytics-table-wrap{overflow:visible!important;max-height:none!important}
+ .analytics-table{width:100%;font-size:9pt!important}
+ .analytics-table th,.analytics-table td{background:#fff!important;white-space:normal!important;overflow-wrap:anywhere;border-bottom:1px solid #ccc}
+ .analytics-table thead{display:table-header-group}
+ .analytics-table tr{break-inside:avoid}
+ .analytics-section h3{break-after:avoid}
+ .analytics-section a{overflow-wrap:anywhere}
+}
