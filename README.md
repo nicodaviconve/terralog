@@ -30,3 +30,6 @@ Three candidate NASA GIBS WMS layers: MODIS land surface temperature, NDVI and s
 - Run date tests: `node --test tests/raster-dates.test.cjs`.
 
 Verified direct GetMap sample images (2026-12-22): Terra LST, Australia, 2026-11-25; Terra NDVI, Australia, 2026-12-01; Aqua SST, Mediterranean, 2026-12-21. The LST request for 2026-12-02 returned a visually blank image in Australia and Europe despite the date being listed. Each layer has a tested-date button that changes the shared date, enables the selected overlay and requests its sample. The tested date does not guarantee local coverage or future provider availability.
+
+### 0.6.1 — production release (2026-12-22)
+Promote the approved 0.6.1-dev preview; only the displayed release label and this note have changed. Raster implementation is unchanged.
