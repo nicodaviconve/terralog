@@ -39,3 +39,8 @@ Promote the approved 0.6.1-dev preview; only the displayed release label and thi
 - Adds GPWv4 UN-adjusted population density (CIESIN / NASA SEDAC, imagery via NASA GIBS), persons/km² at 30 arc-second resolution. Five fixed reference layers: 2000, 2005, 2010, 2015, 2020, default 2020. Population year is independent from satellite and point observation dates; no TIME parameter is sent. No current population estimates are implied. Direct GetMap image for Europe (2020) visually verified.
 - Both new overlays have opacity, official NASA legends and layer-specific Worldview links; GPW has an independent image test. Existing map and spatial-analysis logic unchanged. WorldPop newer series, EDGAR CO₂, land cover, fires and night lights remain planned.
 - Visual images are not numerical values or complete coverage. Globe collaudo is separate from direct imagery tests. Run `node --test tests/*.test.cjs`.
+
+### 0.7-dev — research mission and scientific integrity (2026-12-22)
+- The [Manifesto](manifesto.html) now documents the six-phase scientific roadmap and proposed dataset/analysis acceptance protocol, including provenance, uncertainty, license, numerical validation, reproducibility and AI limits.
+- FAIR, OGC STAC, OGC API Features, GeoJSON and NetCDF/CF are design references, not claims of compliance. Atlas is in development; Analytics, Correlation, Simulation, Research and Infrastructure remain planned.
+- Documentation and scoped editorial styling only. No layer behavior or production release changes.

@@ -1,1 +1,73 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terralog — Manifesto</title><link rel="stylesheet" href="style.css"></head><body><header><strong>TERRALOG <small>MANIFESTO</small></strong><nav><a href="index.html">Atlas</a> · <a href="sources.html">Sources</a></nav></header><article class="editorial"><small>OUR PURPOSE / 01</small><h1>The Earth's Living Record</h1><p class="lead">One planet. All its data. A shared understanding.</p><p>Terralog aims to become an open infrastructure for environmental knowledge, connecting observations across land, oceans, atmosphere and living organisms.</p><h2>01 — Connect knowledge</h2><p>From drone surveys of agricultural fields to coral reef observations, environmental data should be discoverable through its geographic and temporal context, regardless of original format or scale.</p><h2>02 — Preserve scientific integrity</h2><p>Every dataset should retain its provenance, resolution, uncertainty, license and history. Missing data is not zero. Observations are not proof of absence or causation.</p><h2>03 — Build together</h2><p>We envision a shared infrastructure where researchers and institutions can contribute, discover and reuse eligible datasets, with attribution and safeguards for sensitive information.</p><h2>04 — Support restoration</h2><p>Our long-term goal is to enable reproducible environmental analysis and scientifically validated scenarios for ecosystem protection and restoration.</p><h2>05 — Sustain openness</h2><p>Open knowledge and transparent governance should remain central. Paid computing, storage and advanced services may support ongoing maintenance, subject to source licenses.</p><p class="note">Terralog is an early prototype. These principles describe our intended direction, not capabilities already delivered.</p><a href="index.html">Explore the Atlas →</a></article></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Terralog's mission, principles for scientific integrity and environmental research roadmap.">
+  <title>Terralog — Manifesto &amp; Research Roadmap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><strong>TERRALOG <small>MANIFESTO</small></strong><nav aria-label="Main navigation"><a href="index.html">Atlas</a> · <a href="sources.html">Sources</a></nav></header>
+  <article class="editorial research-manifesto">
+    <section class="research-intro" aria-labelledby="mission">
+      <small>THE EARTH'S LIVING RECORD</small>
+      <h1 id="mission">Building the global standard for environmental knowledge.</h1>
+      <p class="lead">One planet. All its data. A shared understanding.</p>
+      <p>Our mission is to make environmental knowledge accessible, verifiable, interoperable and reusable, so that researchers, universities, public institutions and communities can better understand and preserve the planet.</p>
+      <p>Terralog aims to become an open scientific infrastructure connecting observations across land, oceans, atmosphere, living organisms and human activity — from individual field surveys to global datasets.</p>
+      <nav class="research-jumps" aria-label="Manifesto sections"><a href="#principles">Principles</a><a href="#data-policy">Data integrity</a><a href="#roadmap">Research roadmap</a><a href="#standards">Technical references</a></nav>
+    </section>
+    <section aria-labelledby="principles">
+      <h2 class="research-heading" id="principles">Our scientific principles</h2>
+      <div class="research-principles">
+        <section><h3>Authority and traceability</h3><p>Prefer primary scientific and institutional sources. Preserve product identity, producer, provenance, method, version, citation and licensing. A reputable provider alone is not a guarantee of fitness for every use.</p></section>
+        <section><h3>Scientific transparency</h3><p>Distinguish observations, retrievals, modeled estimates, derived results and forecasts. Report uncertainty, coverage, quality flags and limitations. Missing data is never zero.</p></section>
+        <section><h3>Interoperability</h3><p>Connect data through their spatial and temporal context, using open, documented formats and interfaces wherever appropriate. Preserve original units and resolution.</p></section>
+        <section><h3>Reproducibility</h3><p>Record the inputs, versions, region, time interval, quality filters, methods and computation parameters needed to recreate each analysis.</p></section>
+        <section><h3>Responsible collaboration</h3><p>Enable researchers and institutions to contribute, discover and reuse eligible datasets with proper attribution, review processes and safeguards for sensitive information.</p></section>
+        <section><h3>Openness and stewardship</h3><p>Support research, conservation and restoration. Transparent governance and open knowledge remain central; paid computing and storage may support maintenance where licenses permit.</p></section>
+      </div>
+    </section>
+    <section aria-labelledby="data-policy">
+      <h2 class="research-heading" id="data-policy">Data integrity policy</h2>
+      <p>Before a dataset is approved for scientific analysis, its suitability for the intended use must be documented. This is our proposed acceptance protocol, not a certification of the current Atlas catalog.</p>
+      <dl class="research-policy">
+        <div><dt>Source and identity</dt><dd>Producer, stable product identifier or DOI where available, original access link, version and citation.</dd></div>
+        <div><dt>Measurement and methodology</dt><dd>Variable definition, observation or model type, units, processing method, spatial reference system, resolution and temporal coverage.</dd></div>
+        <div><dt>Quality and uncertainty</dt><dd>Provider quality flags, masks, missing values, uncertainty when documented and validation evidence. Mark unknown or unavailable information explicitly.</dd></div>
+        <div><dt>Technical and scientific checks</dt><dd>Verify the provider response, check coverage and values against appropriate reference data, document sampling and aggregation, and distinguish technical checks from independent scientific validation.</dd></div>
+        <div><dt>Access and licensing</dt><dd>Document attribution, access conditions, permitted reuse, redistribution and commercial-use limits before publication or processing.</dd></div>
+        <div><dt>Analysis reproducibility</dt><dd>Retain dataset versions, region geometry, relevant timestamps, method and software versions, filters, resampling, quality exclusions, units and coverage in exported results.</dd></div>
+      </dl>
+      <aside class="research-callout"><h3>AI assists research. It is not a source of evidence.</h3><p>AI may support discovery, interpretation and report drafting using traceable inputs. It must not invent measurements, hide uncertainty or present unverified outputs as observations. Correlation is not causation. Visual raster imagery alone is not a numerical dataset.</p></aside>
+      <p>Datasets or methods that cannot meet a required criterion remain marked as experimental or unsuitable for that analysis. No dataset is independently certified merely because it appears on the map.</p>
+    </section>
+    <section aria-labelledby="roadmap">
+      <h2 class="research-heading" id="roadmap">Research roadmap</h2>
+      <p>The milestones below describe our intended development sequence; they are not release dates or completed capabilities.</p>
+      <ol class="research-roadmap">
+        <li><div class="research-phase"><h3>Atlas</h3><span class="research-current">In development · v0.7-dev</span></div><p>Discover and visualize environmental datasets, inspect their sources, dates and legends, and select geographic areas. Current overlays and source integrations are experimental.</p><p class="research-criterion">Milestone: documented sources, technical checks and usable coverage across supported layers.</p></li>
+        <li><div class="research-phase"><h3>Analytics</h3><span>Planned</span></div><p>Retrieve real numerical data for an area, calculate scientifically meaningful statistics and time series, and export a reproducible report.</p><p class="research-criterion">Milestone: independently checked numerical results, units, coverage and methodology. Never infer statistics from colored map pixels.</p></li>
+        <li><div class="research-phase"><h3>Correlation</h3><span>Planned</span></div><p>Compare compatible spatial and temporal series and quantify relationships between environmental and human variables.</p><p class="research-criterion">Milestone: explicit alignment, sampling, uncertainty and confounding limitations.</p></li>
+        <li><div class="research-phase"><h3>Simulation</h3><span>Planned</span></div><p>Study alternative climate and restoration scenarios with documented models, assumptions and validation.</p><p class="research-criterion">Milestone: separate scenario outputs from measurements; disclose assumptions and model performance.</p></li>
+        <li><div class="research-phase"><h3>Research</h3><span>Planned</span></div><p>Enable collaborative research, versioned contributions, scientific review, citations and sharing of eligible results.</p><p class="research-criterion">Milestone: defined governance, review and correction process with attribution and sensitive-data protections.</p></li>
+        <li><div class="research-phase"><h3>Infrastructure</h3><span>Planned</span></div><p>Provide documented APIs and interoperable catalog and data services for research institutions and external tools.</p><p class="research-criterion">Milestone: tested specifications, reliable programmatic access and documented service limits.</p></li>
+      </ol>
+    </section>
+    <section aria-labelledby="standards">
+      <h2 class="research-heading" id="standards">Standards and technical references</h2>
+      <p>We intend to build on established scientific data principles rather than create a closed format. These are design references, not claims of Terralog compliance or certification.</p>
+      <ul class="research-references">
+        <li><a href="https://www.go-fair.org/fair-principles/">FAIR principles</a> — discovery, accessibility, interoperability and reuse of research data.</li>
+        <li><a href="https://www.ogc.org/standards/stac/">OGC STAC</a> — searchable metadata for spatiotemporal assets.</li>
+        <li><a href="https://www.ogc.org/standards/ogcapi-features/">OGC API – Features</a> — programmatic access to geographic features.</li>
+        <li><a href="https://www.rfc-editor.org/info/rfc7946/">GeoJSON (RFC 7946)</a> — geographic geometry and feature interchange.</li>
+        <li><a href="https://cfconventions.org/">NetCDF / CF conventions</a> — metadata for scientific multidimensional datasets.</li>
+      </ul>
+    </section>
+    <p class="note">Terralog is an early prototype. Its mission is to earn trust through transparent methods and evidence, not to claim that it is already a recognized scientific standard. Current limitations and source terms are documented in the <a href="sources.html">source registry</a>.</p>
+    <a class="research-cta" href="index.html">Explore the Atlas →</a>
+  </article>
+</body>
+</html>
