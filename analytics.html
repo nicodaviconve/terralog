@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terralog — Analytics</title><link rel="stylesheet" href="style.css"></head>
+<body class="analytics-page"><header><strong>TERRALOG <small>ANALYTICS / 0.8-dev</small></strong><nav aria-label="Main navigation"><a href="index.html">Atlas</a> · <a aria-current="page" href="analytics.html">Analytics</a> · <a href="manifesto.html">Manifesto</a> · <a href="sources.html">Sources</a></nav></header>
+<main class="analytics-layout">
+<section class="analytics-intro"><div><h1>Environmental analytics</h1><p>Explore numerical climate data and biodiversity records for a geographic area.</p></div><a href="index.html">Draw an area in Atlas →</a></section>
+<aside class="analytics-controls"><h2>Area &amp; interval</h2><form id="analysis-form">
+<label>Region type<select id="region-type"><option value="rectangle">Bounding rectangle</option><option value="polygon" disabled>Polygon from Atlas</option></select></label>
+<p id="region-message" role="status"></p><div id="rectangle-fields" class="analytics-coordinates">
+<label>West (longitude)<input id="west" type="number" step="any" min="-180" max="180" value="11.5" required></label><label>East (longitude)<input id="east" type="number" step="any" min="-180" max="180" value="12" required></label>
+<label>South (latitude)<input id="south" type="number" step="any" min="-89.89" max="89.89" value="45.25" required></label><label>North (latitude)<input id="north" type="number" step="any" min="-89.89" max="89.89" value="45.75" required></label></div>
+<p class="analytics-small" id="region-description">Example bounding rectangle near Padova, not an administrative boundary.</p>
+<div class="analytics-date-fields"><label>Start date (UTC)<input id="analysis-start" type="date" min="1940-01-01" value="2024-06-01" required></label><label>End date (UTC)<input id="analysis-end" type="date" min="1940-01-01" value="2024-06-03" required></label></div><p class="analytics-small">Historical interval, maximum 31 days; allow at least 7 days for availability.</p>
+<fieldset><legend>Data sources</legend><label class="analytics-check"><input id="climate-enabled" type="checkbox" checked> <span>Climate · ERA5 <small>Reanalysis via Open-Meteo</small></span></label><label class="analytics-check"><input id="biodiversity-enabled" type="checkbox" checked> <span>Biodiversity · GBIF <small>Indexed occurrence counts</small></span></label></fieldset>
+<p class="analytics-small">Open-Meteo free API: non-commercial prototyping only. <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Terms</a>. Selected coordinates are sent to the data providers when you run a report.</p>
+<button type="submit" id="run-analysis">Run analysis</button><button type="button" class="analytics-secondary" id="cancel-analysis" hidden>Cancel request</button></form>
+<div class="analytics-method"><h2>Method</h2><p>Up to 25 native ERA5 grid centres inside the region (0.25°). Results represent unweighted samples, not a complete area-weighted average. Small regions may contain no grid centre.</p><p>Missing values stay missing. GBIF counts are records, not abundance. <a href="manifesto.html#data-policy">Scientific integrity policy</a>.</p></div></aside>
+<section class="analytics-results" aria-labelledby="report-title">
+<div class="analytics-report-heading"><div><h2 id="report-title">Research report</h2><p id="analysis-state" role="status" aria-live="polite">Ready to query live data. Choose a region and interval.</p></div><div class="analytics-downloads"><button type="button" id="export-report" class="analytics-secondary" disabled>JSON report</button><button type="button" id="export-csv" class="analytics-secondary" disabled>CSV series</button></div></div>
+<div id="report-context"></div>
+<div id="analysis-output" aria-live="polite"><div class="analytics-empty"><h3>No report yet</h3><p>Run an analysis to retrieve numerical data from the selected providers. A report will include the region, source, timestamp, sample counts, units and method.</p></div></div>
+</section>
+</main><footer>Experimental research module · <a href="sources.html">Data provenance</a> · <a href="manifesto.html">Research manifesto</a></footer>
+<script src="analytics-core.js"></script><script src="analytics-ui.js"></script></body></html>
