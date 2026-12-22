@@ -21,3 +21,10 @@ Point click, 700 ms hold/right click, Ctrl+click polygon, Enter to finish, Backs
 
 ## v0.5 experimental raster overlays
 Three candidate NASA GIBS WMS layers: MODIS land surface temperature, NDVI and sea surface temperature. Independent date, opacity and toggles. Base map switching preserves overlays. Provider legends are requested where supported; no invented color scale. Live layer identifiers, dates, CORS, legends and licensing have not been verified. No numeric area statistics are calculated from rendered imagery. GEBCO, WorldCover and CAMS raster integrations remain planned. Browser regression tests required.
+
+### 0.6.1-dev — raster date diagnostics (2026-12-22)
+- NASA GIBS WMS capabilities are queried once per page when a raster or image test is opened. The exact layer ID is matched and its date intervals are parsed; gaps are respected.
+- By default a layer uses the latest published day on or before the selected date. Disable the checkbox for exact-date requests. The effective date and metadata source are displayed. If NASA capabilities cannot be read, a labeled 2026-12-22 snapshot is used, not an assumed current date.
+- Each raster has a direct GetMap image test independent of the Cesium globe, plus a layer-specific NASA Worldview link. A received image is not proof of data coverage or successful globe rendering.
+- Emissions/Population remain planned datasets, not switchable overlays. No changes to point observations or GeoJSON.
+- Run date tests: `node --test tests/raster-dates.test.cjs`.

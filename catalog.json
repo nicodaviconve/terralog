@@ -111,7 +111,7 @@
     "name": "Satellite overlays",
     "source": "NASA GIBS",
     "category": "satellite",
-    "metadataUrl": "https://gibs.earthdata.nasa.gov/",
+    "metadataUrl": "https://nasa-gibs.github.io/gibs-api-docs/",
     "status": "implemented",
     "license": null,
     "resolution": null
