@@ -33,3 +33,9 @@ Verified direct GetMap sample images (2026-12-22): Terra LST, Australia, 2026-11
 
 ### 0.6.1 — production release (2026-12-22)
 Promote the approved 0.6.1-dev preview; only the displayed release label and this note have changed. Raster implementation is unchanged.
+
+### 0.7-dev — atmosphere and human activity (2026-12-22)
+- Adds daily Sentinel-5P / TROPOMI tropospheric NO₂ column imagery (molecules/cm², not ground-level concentration). An exact layer-specific WMS time catalog is used alongside the existing three raster overlays; the fallback snapshot is based on the provider capabilities read on 2026-12-22. Tested direct GetMap image: Europe, 2026-12-15.
+- Adds GPWv4 UN-adjusted population density (CIESIN / NASA SEDAC, imagery via NASA GIBS), persons/km² at 30 arc-second resolution. Five fixed reference layers: 2000, 2005, 2010, 2015, 2020, default 2020. Population year is independent from satellite and point observation dates; no TIME parameter is sent. No current population estimates are implied. Direct GetMap image for Europe (2020) visually verified.
+- Both new overlays have opacity, official NASA legends and layer-specific Worldview links; GPW has an independent image test. Existing map and spatial-analysis logic unchanged. WorldPop newer series, EDGAR CO₂, land cover, fires and night lights remain planned.
+- Visual images are not numerical values or complete coverage. Globe collaudo is separate from direct imagery tests. Run `node --test tests/*.test.cjs`.

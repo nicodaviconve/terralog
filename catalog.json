@@ -27,7 +27,16 @@
     "resolution": null
   },
   {
-    "name": "Population",
+    "name": "Population density (GPWv4, UN-adjusted; 2000–2020)",
+    "source": "CIESIN / NASA GIBS",
+    "status": "implemented",
+    "category": "human",
+    "metadataUrl": "https://data.nasa.gov/dataset/gridded-population-of-the-world-version-4-gpwv4-population-density-adjusted-to-match-2015-",
+    "license": "CC BY 4.0 (underlying GPW; credit CIESIN and NASA GIBS)",
+    "resolution": "30 arc-seconds (~1 km at equator)"
+  },
+  {
+    "name": "Population (newer WorldPop series)",
     "source": "WorldPop",
     "status": "planned",
     "category": "human",
@@ -115,5 +124,14 @@
     "status": "implemented",
     "license": null,
     "resolution": null
+  },
+  {
+    "name": "Nitrogen dioxide (NO₂), tropospheric column",
+    "source": "Copernicus Sentinel-5P / TROPOMI / NASA GIBS",
+    "status": "implemented",
+    "category": "atmosphere",
+    "metadataUrl": "https://worldview.earthdata.nasa.gov/?l=Coastlines_15m,TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column",
+    "license": "Copernicus Sentinel data; acknowledge ESA, KNMI and NASA GIBS; verify reuse terms",
+    "resolution": "~2 km visualization; daily"
   }
 ]

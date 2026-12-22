@@ -5,3 +5,5 @@ nav{align-self:center;line-height:1.6}.editorial{max-width:780px;margin:0 auto;p
 .raster-panel{border-bottom:1px solid #344650;padding:4px 0 12px}.raster-panel p{margin:5px 0}.raster-panel label{font-weight:600}.raster-legend{max-width:100%;background:#fff;margin-top:8px}.raster-panel a{font-size:11px}
 
 .raster-sample-button{margin-top:8px;font-size:11px;padding:7px}.raster-sample{display:block;width:100%;height:auto;background:#243642;border:1px solid #49616a;margin-top:8px}.raster-sample[hidden]{display:none}
+
+.raster-legend-details{font-size:12px;margin:9px 0;color:#aabdc3}.raster-legend-details summary{cursor:pointer;color:#8ed3bb}.raster-legend-details a{display:block;margin-top:5px}.raster-legend-details img{display:block;width:100%;height:auto}.raster-legend-details img[hidden]{display:none}#population-year{margin-bottom:8px}

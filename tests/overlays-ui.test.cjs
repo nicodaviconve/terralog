@@ -1,0 +1,47 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const load=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
+function harness(){
+ const el=(tag,text='')=>({tag,textContent:text,children:[],value:'',checked:false,hidden:false,attrs:{},append(...nodes){this.children.push(...nodes)},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return k==='src'?this.src||null:this.attrs[k]||null},removeAttribute(k){if(k==='src')delete this.src;delete this.attrs[k]}});
+ const dom={rasterdate:el('input'),rasterfallback:el('input'),rastermetadata:el('p'),rasters:el('div'),populationrasters:el('div')};dom.rasterfallback.checked=true;
+ const added=[],removed=[];
+ const viewer={imageryLayers:{addImageryProvider(provider){const layer={provider,alpha:0};added.push(layer);return layer;},remove(layer){removed.push(layer);return true;}}};
+ const Cesium={GeographicTilingScheme:class{},WebMapServiceImageryProvider:class{constructor(options){this.options=options;this.errorEvent={addEventListener(fn){this.callback=fn}};}}};
+ const context=vm.createContext({document:{createElement:tag=>el(tag),createTextNode:text=>el('text',text)},$:id=>dom[id],add(parent,tag,text='',cls){const node=el(tag,text);node.className=cls;parent.append(node);return node;},today:'2026-12-22',viewer,Cesium,URLSearchParams,AbortController,setTimeout,clearTimeout,fetch:async()=>{throw new Error('test fallback');},console});
+ for(const name of ['raster-dates.js','rasters.js','population.js'])vm.runInContext(load(name),context,{filename:name});
+ return {dom,added,removed,context};
+}
+test('NO2 overlay activates with tested date; fixed population year is independent',async()=>{
+ const {dom,added,removed}=harness();
+ assert.equal(dom.rasters.children.length,4);
+ const no2=dom.rasters.children[3];const no2Check=no2.children[0].children[0];
+ const no2Example=no2.children.find(n=>n.tag==='button'&&n.textContent.startsWith('Use tested date'));
+ no2Example.onclick();await Promise.resolve();await Promise.resolve();
+ assert.equal(no2Check.checked,true);
+ const no2Layer=added.find(l=>l.provider.options.layers==='TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column');
+ assert.equal(no2Layer.provider.options.parameters.time,'2026-12-15');
+ assert.equal(dom.rasterdate.value,'2026-12-15');
+ const popPanel=dom.populationrasters.children[0];
+ const popCheck=popPanel.children[0].children[0];
+ const referenceYear=popPanel.children.find(n=>n.tag==='select');
+ assert.equal(referenceYear.value,'2020');
+ popCheck.checked=true;popCheck.onchange();
+ assert.equal(added.at(-1).provider.options.layers,'GPW_Population_Density_2020');
+ const first=added.at(-1);
+ referenceYear.value='2005';referenceYear.onchange();
+ assert.equal(added.at(-1).provider.options.layers,'GPW_Population_Density_2005');
+ assert.equal(removed.includes(first),true);
+ assert.equal(removed.includes(no2Layer),false);
+ assert.equal(dom.rasterdate.value,'2026-12-15');
+ assert.equal('time' in added.at(-1).provider.options.parameters,false);
+ const popLayer=added.at(-1);
+ const slider=popPanel.children.find(n=>n.tag==='input'&&n.type==='range');
+ slider.value='.35';slider.oninput();assert.equal(popLayer.alpha,.35);
+ const sample=popPanel.children.find(n=>n.tag==='button');sample.onclick();
+ const image=popPanel.children.find(n=>n.tag==='img');assert.match(image.src,/GPW_Population_Density_2005/);
+ referenceYear.value='2015';referenceYear.onchange();assert.equal(image.hidden,true);assert.equal(image.src,undefined);
+ popCheck.checked=false;popCheck.onchange();assert.equal(removed.includes(added.at(-1)),true);
+});

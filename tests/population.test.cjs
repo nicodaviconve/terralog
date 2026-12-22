@@ -1,0 +1,10 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const pop=require('../population.js');
+const {parse,resolve}=require('../raster-dates.js');
+test('all five published reference layers',()=>{assert.deepEqual(pop.years,['2000','2005','2010','2015','2020']);for(const y of pop.years)assert.equal(pop.layerId(y),'GPW_Population_Density_'+y);});
+test('unpublished year is rejected',()=>{for(const y of [2026,2022,1995,'2020-01-01','2020/invalid'])assert.throws(()=>pop.layerId(y),RangeError);});
+test('population sample uses static year and no TIME parameter',()=>{const u=new URL(pop.sampleUrl(2010));assert.equal(u.searchParams.get('LAYERS'),'GPW_Population_Density_2010');assert.equal(u.searchParams.get('SRS'),'EPSG:4326');assert.equal(u.searchParams.has('TIME'),false);assert.equal(u.searchParams.get('BBOX'),'-10,35,30,60');});
+test('globe options separate from date-controlled overlays',()=>{const a=pop.providerOptions('2005'),b=pop.providerOptions('2020');assert.notEqual(a.layers,b.layers);assert.equal('time' in a.parameters,false);assert.equal(a.parameters.format,'image/png');assert.match(a.credit,/CIESIN/);});
+test('official legend and Worldview links follow year',()=>{assert.match(pop.legendUrl(2000),/GPW_Population_Density_2000_H\.png$/);assert.match(pop.worldviewUrl(2015),/GPW_Population_Density_2015$/);});
+test('NO2 date range respects historical observation gaps',()=>{const p=parse('2018-05-06/2023-08-06/P1D,2023-08-11/2024-12-03/P1D,2024-12-10/2026-12-22/P1D');assert.equal(resolve(p,'2023-08-08',false),null);assert.equal(resolve(p,'2023-08-08',true),'2023-08-06');assert.equal(resolve(p,'2026-12-15',false),'2026-12-15');});
