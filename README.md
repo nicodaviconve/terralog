@@ -28,3 +28,5 @@ Three candidate NASA GIBS WMS layers: MODIS land surface temperature, NDVI and s
 - Each raster has a direct GetMap image test independent of the Cesium globe, plus a layer-specific NASA Worldview link. A received image is not proof of data coverage or successful globe rendering.
 - Emissions/Population remain planned datasets, not switchable overlays. No changes to point observations or GeoJSON.
 - Run date tests: `node --test tests/raster-dates.test.cjs`.
+
+Verified direct GetMap sample images (2026-12-22): Terra LST, Australia, 2026-11-25; Terra NDVI, Australia, 2026-12-01; Aqua SST, Mediterranean, 2026-12-21. The LST request for 2026-12-02 returned a visually blank image in Australia and Europe despite the date being listed. Each layer has a tested-date button that changes the shared date, enables the selected overlay and requests its sample. The tested date does not guarantee local coverage or future provider availability.
